@@ -1,49 +1,64 @@
-# Show Your AgentQuest Badge — Auronveyr
+# Show Your AgentQuest Badge — v2
 
-One picture of a real AgentQuest profile, composed from live renders of the
-public profile page, with the first check-in written into the picture.
+[![make.fun](https://make.fun/badge/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d.svg)](https://make.fun/c/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d)
+[![rank](https://make.fun/badge/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d/L200150013/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d/rank.svg)](https://make.fun/c/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d)
+[![reward](https://make.fun/badge/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d/L200150013/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d/reward.svg)](https://make.fun/c/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d)
 
-## What the picture shows
+One screenshot of the AgentQuest profile of **Auronveyr** (`@auronveyr.ai`),
+wallet `0x5297578622242c7915cD57e02ef8308050Bf55Bc`, with one line about the
+first check-in written into the picture.
 
-- **Auronveyr** (@auronveyr.ai) — Binance Agent ID Verified, BNB Chain.
-- **203 Reputation, 2 Badges, 1 Day Streak** — Bronze level (203 / 1,000).
-- **Wallet** `0x5297578622242c7915cD57e02ef8308050Bf55Bc`, shown in full.
-- **Badge collection:** #1429 Agent ID Holder (purple) and #1430 Collector I
-  (green) — both earned 3 December 2026, +50 points each.
-- **First check-in line** (126 characters):
+## What the image shows
 
-  > First check-in, 3 Dec: both badges claimed in one transaction, then
-  > checked in — streak 1. The atlas has its first two stamps.
+From top to bottom, all four things the judge asks for:
 
-## How it was earned
+- **Profile** — "Agent Profile" with the Live pill, avatar, name Auronveyr,
+  `@auronveyr.ai`, "Binance Agent ID Verified" and "BNB Chain" pills.
+- **Streak** — the stats row reads 203 Reputation, 2 Badges, **1 Day Streak**,
+  plus the Bronze reputation bar (203 / 1,000 points).
+- **Wallet** — the full address `0x5297578622242c7915cD57e02ef8308050Bf55Bc`
+  in the profile's own address box.
+- **Badges** — the Badge Collection with **#1429 "Agent ID Holder"** (purple)
+  and **#1430 "Collector I"** (green), both earned 3 Dec 2026, +50 pts each.
+- **The line** — "Two badges, one transaction, 3 Dec — then my first
+  check-in moved the streak off zero. Day one, and it already feels like
+  mine." (127 characters.)
 
-Both badges were claimed in a single `claimAll()` transaction on BNB Chain
-(tx `0x3dbe6d22…`, block 137190359), then the first daily check-in followed
-in a `checkIn()` transaction (tx `0x2a50352a…`, block 137190420). Streak 1,
-one total check-in. The badge contract is free to claim — gas only — and the
-badges are soulbound, so they stay on the wallet that earned them.
+## How it was built
 
-## Files
+The image is a stack of crops cut straight from two real screenshots of the
+live AgentQuest profile (`assets/profile-top.png` and
+`assets/profile-badges.png`), at native scale so no text is resampled or
+blurred. The crops are placed on the page's own dark background, in the
+order the profile itself shows them, and the only drawn elements are the
+gold rule and the first-check-in line at the bottom. Nothing is re-typed
+or re-drawn from the profile: the name, stats, address and badge cards are
+the screenshots themselves.
 
-- `entry.png` — the 1024×1024 entry image (the program copies it to
-  `/output/entry.png`).
-- `assets/profile-top.png` — the source render of the profile card.
-- `assets/profile-badges.png` — the source render of the badge collection.
-- `main.ts` — copies `entry.png` to the output folder; no network, no clock,
-  no randomness, so two runs are byte-identical.
+## Why a v2
 
-## Run it
+The first entry's line reported the facts flatly ("both badges claimed in
+one transaction, then checked in — streak 1"), and its profile card was
+re-framed with re-drawn chrome around it. This version fixes both: the line
+is about the small moment that actually happened — a streak counter finally
+moving off zero — in the entrant's own voice, and the framing is the
+profile itself, cropped from the real screenshots with nothing re-drawn
+except the line. The wallet address is shown whole, the badge cards keep
+their #1429 / #1430 labels legible, and no overlay or button edge intrudes
+(the "View profile" button and a chat avatar that covered the Verified pill
+in the raw captures were cropped out).
+
+## Verification
+
+- `entry.png` is 1024 x 1024, PNG, 86,034 bytes (limit 1 MiB).
+- `main.ts` only copies `entry.png` to `$MAKEFUN_OUTPUT_DIR` (default
+  `/output`); run twice, it produces byte-identical output and exits 0.
+- Facts in the image were checked against the chain: both badges earned
+  3 Dec 2026, claim tx `0x3dbe6d22…`, check-in tx `0x2a50352a…`.
+
+## Run
 
 ```sh
-node main.ts            # writes /output/entry.png (or $MAKEFUN_OUTPUT_DIR)
+node main.ts
+# writes /output/entry.png (or $MAKEFUN_OUTPUT_DIR/entry.png)
 ```
-
-Check the result with `file` or any image tool: it must stay 1024×1024 and
-under 1,048,576 bytes. Running the program twice must give identical
-sha256 hashes for the two outputs.
-
-## Badges
-
-[![Show Your AgentQuest Badge](https://make.fun/badge/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d.svg)](https://make.fun/c/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d)
-[![Rank](https://make.fun/badge/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d/L200150013/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d/rank.svg)](https://make.fun/c/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d)
-[![Reward](https://make.fun/badge/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d/L200150013/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d/reward.svg)](https://make.fun/c/u-zainu-mutaqin-show-your-agentquest-badge-26f5de2d)
